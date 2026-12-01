@@ -18,7 +18,10 @@ const server = http.createServer((req, res) => {
   if (!file.startsWith(root + path.sep)) { res.writeHead(403).end('Forbidden'); return; }
   fs.readFile(file, (err, body) => {
     if (err) { res.writeHead(404).end('Not found'); return; }
-    res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' });
+    res.writeHead(200, {
+      'Content-Type': mime[path.extname(file)] || 'application/octet-stream',
+      'Cache-Control': relative === 'index.html' ? 'no-store' : 'public, max-age=3600',
+    });
     res.end(body);
   });
 });
